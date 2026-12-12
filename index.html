@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E2620">
+<title>Frohe Weihnachten – deine Kräuteröle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Outfit:wght@400;500;600&family=Caveat:wght@600&display=swap">
+<style>
+:root{
+  --bg:#0E2620; --bg2:#12322A; --panel:#173A30; --line:rgba(238,243,236,.16);
+  --text:#EEF3EC; --muted:#B9CBBE; --cream:#F6F1E7; --ink:#13261F; --ink2:#5D6E64;
+  --gold:#E3C06B; --gold-d:#7A5C17; --basil:#8EE07A; --basil-d:#2B6A35; --chili:#FF8A4C; --chili-d:#A8431A;
+  --serif:Fraunces,Georgia,serif; --sans:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--gold)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+
+/* Schnee */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.flake{position:absolute;top:-20px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(18px,110vh)}}
+body.no-snow #snow{display:none}
+
+/* Header */
+.hero{position:relative;height:590px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:60px;width:510px;height:510px;margin-left:-255px;border-radius:50%;background:var(--bg2)}
+.topbar{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{margin:0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--gold)}
+.pill{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(238,243,236,.25);background:rgba(238,243,236,.06);color:var(--text);font-size:14px}
+.twine{position:absolute;top:0;left:50%;margin-left:-195px;z-index:3}
+.tag{position:absolute;z-index:2;top:110px;left:50%;width:300px;height:400px;margin-left:-150px;transform:rotate(-4deg);filter:drop-shadow(0 22px 28px rgba(0,0,0,.45));animation:sway 6s ease-in-out infinite;transform-origin:50% 0}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-2.5deg)}}
+.tag > svg{position:absolute;inset:0}
+.tag-in svg{flex:none}
+.tag-in{position:absolute;inset:62px 30px 26px;display:flex;flex-direction:column;gap:12px;color:var(--ink)}
+.tag-meta{display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--gold-d)}
+.tag h1{margin:0;font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.02;letter-spacing:-.01em}
+.tag h1 em{font-weight:400;color:var(--basil-d)}
+.tag p{margin:0;font-size:15px;color:#43564C}
+.sign{display:flex;align-items:baseline;gap:10px;font-size:14px}
+.sign span{font-family:Caveat,cursive;font-size:44px;line-height:1;color:#B0461A}
+
+/* Öl-Kacheln */
+.oils{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;position:relative;z-index:2}
+.oil{min-height:118px;padding:16px;border-radius:20px;border:1.5px solid var(--line);background:rgba(238,243,236,.04);color:var(--text);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between}
+.oil:hover,.oil:focus-visible{background:var(--panel)}
+.oil.b{border-color:var(--basil)} .oil.c{border-color:var(--chili)}
+.dot{width:28px;height:28px;border-radius:14px}
+.dot.b{background:var(--basil);box-shadow:0 0 18px rgba(142,224,122,.7)}
+.dot.c{background:var(--chili);box-shadow:0 0 18px rgba(255,138,76,.7)}
+.oil strong{display:block;font-size:16px;font-weight:600}
+.oil small{font-size:13px;color:var(--muted)}
+
+/* Hinweis */
+.note{position:relative;z-index:2;display:flex;gap:12px;align-items:flex-start;margin:20px 0 0;padding:16px;border-radius:16px;background:rgba(238,243,236,.06);border:1px solid var(--line);font-size:14px}
+.note svg{flex:none;margin-top:2px}
+.note p{margin:0}
+.note .muted{color:var(--muted)}
+
+/* Abschnitte */
+section{position:relative;z-index:2;padding-top:44px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sec-head h2{margin:0;font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.1}
+.sec-intro{margin:0 0 8px;color:var(--muted)}
+h3.group{margin:26px 0 12px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.cards{display:flex;flex-direction:column;gap:12px}
+
+details.card{background:var(--cream);color:var(--ink);border-radius:22px;overflow:hidden}
+details.card summary{list-style:none;cursor:pointer;padding:18px 54px 18px 20px;position:relative;min-height:44px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"";position:absolute;right:22px;top:50%;width:10px;height:10px;margin-top:-7px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg);transition:transform .2s}
+details.card[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+.chip{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;letter-spacing:.08em;margin-bottom:6px}
+.b .chip{background:#DCEFD3;color:#1F5428} .c .chip{background:#FBDCC8;color:#8A3410}
+.star{background:var(--gold)!important;color:#3A2A05!important;margin-left:4px}
+.card h4{margin:0;font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.15}
+.card .use{margin:4px 0 0;font-size:14px;color:var(--ink2)}
+.body{padding:0 20px 20px}
+.body ul{list-style:none;margin:0;padding:0}
+.body li label{min-height:46px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #E4DCCB;cursor:pointer}
+.body input{width:22px;height:22px;flex:none;accent-color:var(--basil-d)}
+.c .body input{accent-color:var(--chili-d)}
+.body input:checked + span{text-decoration:line-through;opacity:.5}
+.how{margin:14px 0 0;font-size:15px}
+.tip{margin:10px 0 0;font-size:13px;color:var(--ink2)}
+
+.quick{position:relative;z-index:2;margin-top:44px;padding:20px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
+.quick h2{margin:0 0 10px;font-family:var(--serif);font-weight:600;font-size:24px}
+.quick p{margin:8px 0 0}
+.quick b{font-weight:600}
+
+footer{position:relative;z-index:2;padding:40px 0 130px;text-align:center;font-size:13px;color:var(--muted)}
+footer p{margin:4px 0}
+footer .sig{font-family:Caveat,cursive;font-size:30px;color:var(--gold)}
+
+/* Player */
+.player{position:fixed;z-index:10;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 32px);max-width:528px;height:68px;border-radius:34px;background:var(--panel);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.4);display:flex;align-items:center;gap:12px;padding:0 12px}
+.play{flex:none;width:46px;height:46px;border-radius:23px;border:none;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center}
+.play .i-pause{display:none}
+.player.on .i-play{display:none} .player.on .i-pause{display:block}
+.ptext{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.ptext strong{font-size:15px;font-weight:600}
+.ptext span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eq{display:flex;align-items:flex-end;gap:3px;height:16px;padding-right:8px;opacity:.35}
+.eq i{display:block;width:3px;height:16px;border-radius:2px;background:var(--gold);transform-origin:bottom;transform:scaleY(.3);animation:eq .9s ease-in-out infinite;animation-play-state:paused}
+.eq i:nth-child(2){animation-delay:-.5s}.eq i:nth-child(3){animation-delay:-.1s}.eq i:nth-child(4){animation-delay:-.7s}
+.player.on .eq{opacity:1} .player.on .eq i{animation-play-state:running}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.tag{animation:none}.eq i{animation:none}html{scroll-behavior:auto}}
+@media (max-width:340px){.tag{transform:rotate(-4deg) scale(.92)}}
+
+@media print{
+  body{background:#fff;color:#000}
+  #snow,.player,.topbar,.twine,.hero::before,.oils,.pill{display:none!important}
+  .hero{height:auto}
+  .tag{position:static;margin:0 auto 20px;filter:none;animation:none;transform:none}
+  .note,.quick{background:#fff;border:1px solid #999;color:#000}.note .muted,.sec-intro,footer{color:#333}
+  details.card{border:1px solid #999;break-inside:avoid}
+  details.card summary::after{display:none}
+  details.card .body{display:block}
+  h3.group{color:#7A5C17}
+}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <p class="brand"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/></svg>WICHTELPOST</p>
+      <button class="pill" id="snowBtn" aria-pressed="true">Schnee aus</button>
+    </div>
+  </div>
+  <div class="tag">
+    <svg width="300" height="400" viewBox="0 0 300 400" aria-hidden="true">
+      <path d="M44 0H256L300 44V384Q300 400 284 400H16Q0 400 0 384V44Z" fill="#F6F1E7"/>
+      <path d="M48 10H252L290 48V380Q290 390 280 390H20Q10 390 10 380V48Z" fill="none" stroke="#C9A24A" stroke-dasharray="4 4"/>
+      <circle cx="150" cy="34" r="13" fill="#C9A24A"/><circle cx="150" cy="34" r="7.5" fill="#0E2620"/>
+    </svg>
+    <div class="tag-in">
+      <div class="tag-meta"><span>FÜR DICH</span><span>25 · 12 · 2026</span></div>
+      <h1>Frohe<br><em>Weihnachten</em></h1>
+      <svg width="240" height="16" viewBox="0 0 240 16" fill="none" aria-hidden="true"><path d="M0 8H100M140 8H240" stroke="#D9CFBC"/><path d="M120 14V3M120 9c-6 0-9-4-9-7 5 0 9 3 9 7zM120 7c6 0 9-4 9-7-5 0-9 3-9 7z" stroke="#2B6A35" stroke-width="1.4" fill="#8EC97F"/></svg>
+      <p>Zwei Öle aus meiner Küche und die passenden Rezepte dazu. Lass es dir schmecken!</p>
+      <p class="sign">Dein Wichtel <span>Jan</span></p>
+    </div>
+  </div>
+  <svg class="twine" width="390" height="160" viewBox="0 0 390 160" fill="none" aria-hidden="true"><path d="M206 0C210 60 178 96 183 136" stroke="#C9302C" stroke-width="3" stroke-linecap="round"/><path d="M206 0C210 60 178 96 183 136" stroke="#fff" stroke-width="3" stroke-dasharray="3 5" stroke-linecap="round"/></svg>
+</header>
+
+<main class="wrap">
+  <nav class="oils" aria-label="Zu den Ölen springen">
+    <a class="oil b" href="#basilikum"><span class="dot b"></span><span><strong>Basilikumöl</strong><small>5 Dressings · 4 Dips</small></span></a>
+    <a class="oil c" href="#knoblauch-chili"><span class="dot c"></span><span><strong>Knoblauch-Chili-Öl</strong><small>5 Dressings · 3 Dips</small></span></a>
+  </nav>
+
+  <div class="note" role="note">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9FD8F0" stroke-width="1.8" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M8 6v2M8 13v3"/></svg>
+    <p><strong>Selbstgemacht und ohne Konservierungsstoffe: bitte im Kühlschrank lagern und bis 25.03.2027 aufbrauchen.</strong> <span class="muted">Im Kühlschrank kann das Öl fest oder trüb werden – das ist normal. Einfach kurz bei Raumtemperatur stehen lassen. Riecht es ranzig oder sieht es ungewöhnlich aus, bitte wegwerfen.</span></p>
+  </div>
+
+  <!-- ===================== BASILIKUM ===================== -->
+  <section id="basilikum" class="b">
+    <div class="sec-head"><span class="dot b"></span><h2>Basilikumöl</h2></div>
+    <p class="sec-intro">Mild, grün und frisch – für Salate, Dips und alles Italienische.</p>
+
+    <h3 class="group">Dressings</h3>
+    <div class="cards">
+      <details class="card" open>
+        <summary><span class="chip">DRESSING</span><h4>Zitronen-Basilikum-Vinaigrette</h4><p class="use">für Blattsalate, Tomaten, Couscous</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>4 EL Basilikumöl</span></label></li>
+            <li><label><input type="checkbox"><span>2 EL Zitronensaft + etwas Abrieb</span></label></li>
+            <li><label><input type="checkbox"><span>1 TL Honig, 1 TL Senf</span></label></li>
+            <li><label><input type="checkbox"><span>Salz, Pfeffer</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Alles in ein Glas, Deckel drauf, kräftig schütteln.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary><span class="chip">DRESSING</span><h4>Balsamico-Basilikum-Dressing</h4><p class="use">für Tomate-Mozzarella, Rucola, Grillgemüse</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>3 EL Basilikumöl</span></label></li>
+            <li><label><input type="checkbox"><span>1 EL heller Balsamico</span></label></li>
+            <li><label><input type="checkbox"><span>1 kleine Schalotte, fein gewürfelt</span></label></li>
+            <li><label><input type="checkbox"><span>Prise Zucker, Salz, Pfeffer</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Verrühren und 5 Minuten ziehen lassen.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary><span class="chip">DRESSING</span><span class="chip star">FESTTAG</span><h4>Orangen-Basilikum-Vinaigrette</h4><p class="use">für Wintersalat mit Ziegenkäse, Feigen und Granatapfel</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>4 EL Basilikumöl</span></label></li>
+            <li><label><input type="checkbox"><span>3 EL frisch gepresster Orangensaft</span></label></li>
+            <li><label><input type="checkbox"><span>1 EL Weißweinessig</span></label></li>
+            <li><label><input type="checkbox"><span>1 TL Honig</span></label></li>
+            <li><label><input type="checkbox"><span>Salz, Pfeffer</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Kräftig verquirlen und über Blattsalat, Feigenspalten und Granatapfelkerne geben. Dazu passt warmer, kurz überbackener Ziegenkäse.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary><span class="chip">DRESSING</span><h4>Walnuss-Basilikum-Dressing</h4><p class="use">für Feldsalat mit Roter Bete</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>3 EL Basilikumöl</span></label></li>
+            <li><label><input type="checkbox"><span>2 EL Weißweinessig</span></label></li>
+            <li><label><input type="checkbox"><span>1 Schalotte, fein gewürfelt</span></label></li>
+            <li><label><input type="checkbox"><span>1 TL Senf</span></label></li>
+            <li><label><input type="checkbox"><span>20 g Walnüsse</span></label></li>
+            <li><label><input type="checkbox"><span>3 EL Gemüsebrühe</span></label></li>
+            <li><label><input type="checkbox"><span>Salz, Pfeffer</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Alles mit dem Stabmixer cremig pürieren. Über Feldsalat mit gewürfelter Roter Bete und Käsewürfeln geben.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary><span class="chip">DRESSING</span><span class="chip star">FESTTAG</span><h4>Grapefruit-Granatapfel-Vinaigrette</h4><p class="use">für Feldsalat, Radicchio, Chicorée – rot-grün und weihnachtlich</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>4 EL Basilikumöl</span></label></li>
+            <li><label><input type="checkbox"><span>2 EL Saft einer pinken Grapefruit</span></label></li>
+            <li><label><input type="checkbox"><span>2 EL Rotweinessig</span></label></li>
+            <li><label><input type="checkbox"><span>½ rote Zwiebel, sehr fein gewürfelt</span></label></li>
+            <li><label><input type="checkbox"><span>40 g Granatapfelkerne</span></label></li>
+            <li><label><input type="checkbox"><span>Salz, Pfeffer</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Saft, Essig, Salz und Pfeffer verrühren, das Öl langsam unterschlagen. Zwiebel und Granatapfelkerne erst zum Schluss unterheben.</p>
+        </div>
+      </details>
+    </div>
+
+    <h3 class="group">Dips</h3>
+    <div class="cards">
+      <details class="card">
+        <summary><span class="chip">DIP</span><h4>Basilikum-Joghurt-Dip</h4><p class="use">für Gemüsesticks, Ofenkartoffeln, Lachs</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>200 g griechischer Joghurt</span></label></li>
+            <li><label><input type="checkbox"><span>3 EL Basilikumöl</span></label></li>
+            <li><label><input type="checkbox"><span>1 TL Zitronensaft</span></label></li>
+            <li><label><input type="checkbox"><span>2 EL geriebener Parmesan</span></label></li>
+            <li><label><input type="checkbox"><span>Salz, Pfeffer</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Glatt rühren und zum Servieren einen Klecks Öl obendrauf geben.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary><span class="chip">DIP</span><h4>Weiße-Bohnen-Creme</h4><p class="use">für Brot, Cracker</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>1 Dose weiße Bohnen, abgespült</span></label></li>
+            <li><label><input type="checkbox"><span>4 EL Basilikumöl</span></label></li>
+            <li><label><input type="checkbox"><span>Saft ½ Zitrone</span></label></li>
+            <li><label><input type="checkbox"><span>Salz, etwas Wasser nach Bedarf</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Pürieren und vor dem Servieren mit Öl beträufeln.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary><span class="chip">DIP</span><span class="chip star">FESTTAG</span><h4>Whipped Ricotta</h4><p class="use">für Crostini, Cracker, Fingerfood zum Festessen</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>250 g Ricotta (bei viel Molke 15 Min. abtropfen lassen)</span></label></li>
+            <li><label><input type="checkbox"><span>2 EL Basilikumöl, plus etwas zum Beträufeln</span></label></li>
+            <li><label><input type="checkbox"><span>Abrieb und 1 EL Saft einer Bio-Zitrone</span></label></li>
+            <li><label><input type="checkbox"><span>½ TL Salz, Pfeffer</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Mit Mixer oder Handrührgerät 1–2 Minuten luftig aufschlagen. In eine flache Schale streichen, eine Mulde ziehen und mit Basilikumöl füllen.</p>
+          <p class="tip">Gekühlt etwa 3–4 Tage haltbar.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary><span class="chip">DIP</span><span class="chip star">FESTTAG</span><h4>Rote-Bete-Hummus</h4><p class="use">für Fladenbrot und Gemüse – pink mit grünem Ölspiegel</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>1 Dose Kichererbsen, abgespült</span></label></li>
+            <li><label><input type="checkbox"><span>150 g gegarte Rote Bete (vakuumverpackt)</span></label></li>
+            <li><label><input type="checkbox"><span>2 EL Tahin</span></label></li>
+            <li><label><input type="checkbox"><span>Saft ½ Zitrone</span></label></li>
+            <li><label><input type="checkbox"><span>½ TL Kreuzkümmel, Salz</span></label></li>
+            <li><label><input type="checkbox"><span>3 EL Basilikumöl, plus etwas zum Beträufeln</span></label></li>
+            <li><label><input type="checkbox"><span>optional: eine Handvoll Walnüsse</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Alles fein pürieren, bei Bedarf mit etwas Wasser lockern. In eine Schale streichen, eine Mulde ziehen und mit Basilikumöl füllen.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== KNOBLAUCH-CHILI ===================== -->
+  <section id="knoblauch-chili" class="c">
+    <div class="sec-head"><span class="dot c"></span><h2>Knoblauch-Chili-Öl</h2></div>
+    <p class="sec-intro">Würzig mit sanfter Schärfe – für Asia-Küche, Käse und alles, was einen Kick braucht.</p>
+
+    <h3 class="group">Dressings</h3>
+    <div class="cards">
+      <details class="card">
+        <summary><span class="chip">DRESSING</span><h4>Asia-Dressing</h4><p class="use">für Gurkensalat, Glasnudeln, Kohlsalat</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>3 EL Knoblauch-Chili-Öl</span></label></li>
+            <li><label><input type="checkbox"><span>2 EL Sojasauce</span></label></li>
+            <li><label><input type="checkbox"><span>1 EL Reisessig</span></label></li>
+            <li><label><input type="checkbox"><span>1 TL Honig oder Ahornsirup</span></label></li>
+            <li><label><input type="checkbox"><span>Sesam, Frühlingszwiebel</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Verrühren, dann Sesam und Frühlingszwiebel darüberstreuen.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary><span class="chip">DRESSING</span><h4>Honig-Chili-Senf-Dressing</h4><p class="use">für Feldsalat, Ziegenkäse, Rote Bete</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>3 EL Knoblauch-Chili-Öl</span></label></li>
+            <li><label><input type="checkbox"><span>1 EL Apfelessig</span></label></li>
+            <li><label><input type="checkbox"><span>1 TL Honig, 1 TL körniger Senf</span></label></li>
+            <li><label><input type="checkbox"><span>Salz</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Kräftig schütteln.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary><span class="chip">DRESSING</span><span class="chip star">FESTTAG</span><h4>Rote-Bete-Carpaccio mit Limetten-Chili-Dressing</h4><p class="use">Vorspeise fürs Festessen</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>3 EL Knoblauch-Chili-Öl</span></label></li>
+            <li><label><input type="checkbox"><span>2 EL Limetten- oder Zitronensaft</span></label></li>
+            <li><label><input type="checkbox"><span>1 TL Honig</span></label></li>
+            <li><label><input type="checkbox"><span>grobes Salz</span></label></li>
+            <li><label><input type="checkbox"><span>gegarte Rote Bete, hauchdünn geschnitten</span></label></li>
+            <li><label><input type="checkbox"><span>Feta oder Ziegenkäse, Walnüsse, etwas Rucola</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Dressing verquirlen und über die Rote Bete träufeln. Käse darüberbröseln, Walnüsse und Rucola darauf.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary><span class="chip">DRESSING</span><span class="chip star">FESTTAG</span><h4>Ingwer-Chili-Vinaigrette mit Rosenkohl</h4><p class="use">roher Wintersalat mit Granatapfel</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>3 EL Knoblauch-Chili-Öl</span></label></li>
+            <li><label><input type="checkbox"><span>2 EL Apfelessig</span></label></li>
+            <li><label><input type="checkbox"><span>1 TL frisch geriebener Ingwer</span></label></li>
+            <li><label><input type="checkbox"><span>1 TL Ahornsirup oder Honig</span></label></li>
+            <li><label><input type="checkbox"><span>Salz</span></label></li>
+            <li><label><input type="checkbox"><span>400 g Rosenkohl, fein gehobelt</span></label></li>
+            <li><label><input type="checkbox"><span>Kerne von ½ Granatapfel</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Dressing verquirlen, mit dem fein gehobelten Rosenkohl gut vermengen und 10 Minuten ziehen lassen. Granatapfelkerne darüberstreuen.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary><span class="chip">DRESSING</span><h4>Chili-Erdnuss-Limetten-Dressing</h4><p class="use">für Rotkohl-Slaw, Asia-Bowls, Nudelsalat</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>2 EL Knoblauch-Chili-Öl</span></label></li>
+            <li><label><input type="checkbox"><span>2 EL Erdnussbutter (cremig)</span></label></li>
+            <li><label><input type="checkbox"><span>3 EL Kokosmilch</span></label></li>
+            <li><label><input type="checkbox"><span>Saft und Abrieb 1 Bio-Limette</span></label></li>
+            <li><label><input type="checkbox"><span>1 EL Reisessig, 1 EL Sojasauce</span></label></li>
+            <li><label><input type="checkbox"><span>1 TL Agavendicksaft oder Honig</span></label></li>
+            <li><label><input type="checkbox"><span>gehackte Erdnüsse zum Bestreuen</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Alles glatt rühren, bei Bedarf mit einem Schluck Wasser verdünnen. Fein gehobelten Rotkohl damit marinieren, 15 Minuten ziehen lassen, Erdnüsse darüber.</p>
+        </div>
+      </details>
+    </div>
+
+    <h3 class="group">Dips</h3>
+    <div class="cards">
+      <details class="card">
+        <summary><span class="chip">DIP</span><h4>Scharfer Feta-Dip</h4><p class="use">für Brot, Gemüse, Bowls</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>200 g Feta</span></label></li>
+            <li><label><input type="checkbox"><span>100 g griechischer Joghurt</span></label></li>
+            <li><label><input type="checkbox"><span>3 EL Knoblauch-Chili-Öl</span></label></li>
+            <li><label><input type="checkbox"><span>1 TL Zitronensaft</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Mit der Gabel zerdrücken oder grob pürieren. Für mehr Schärfe noch Öl dazugeben.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary><span class="chip">DIP</span><h4>Hummus mit Chili-Topping</h4><p class="use">für Brot, Gemüse, Fingerfood</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>1 Dose Kichererbsen, 2 EL Tahin</span></label></li>
+            <li><label><input type="checkbox"><span>Saft ½ Zitrone, Salz, etwas Eiswasser</span></label></li>
+            <li><label><input type="checkbox"><span>zum Servieren: 2 EL Knoblauch-Chili-Öl</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Cremig pürieren, eine Mulde hineindrücken und das Öl hineingießen.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary><span class="chip">DIP</span><span class="chip star">FESTTAG</span><h4>Ofen-Feta mit Honig</h4><p class="use">warmer Dip mit Baguette – Highlight auf dem Buffet</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>200 g Feta am Stück</span></label></li>
+            <li><label><input type="checkbox"><span>2–3 EL Knoblauch-Chili-Öl (gern mit den Chiliflocken vom Boden)</span></label></li>
+            <li><label><input type="checkbox"><span>2–3 EL Honig</span></label></li>
+            <li><label><input type="checkbox"><span>optional: Sesam, Thymian</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Feta in eine kleine Auflaufform legen, mit dem Öl beträufeln und bei 200 °C ca. 20 Minuten backen. Mit Honig übergießen und warm mit Brot zum Dippen servieren.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="extras">
+    <div class="sec-head"><span class="dot b"></span><span class="dot c"></span><h2>Mehr als Dip</h2></div>
+    <p class="sec-intro">Zwei Lieblinge fürs Festessen und für Silvester.</p>
+    <div class="cards">
+      <details class="card b">
+        <summary><span class="chip">BASILIKUMÖL · BROT</span><h4>Übernacht-Focaccia</h4><p class="use">zum Festessen oder Brunch – am Vortag vorbereiten</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>250 g Weizenmehl (Type 550)</span></label></li>
+            <li><label><input type="checkbox"><span>3 g Trockenhefe</span></label></li>
+            <li><label><input type="checkbox"><span>200 ml lauwarmes Wasser</span></label></li>
+            <li><label><input type="checkbox"><span>5 g Salz</span></label></li>
+            <li><label><input type="checkbox"><span>4–5 EL Basilikumöl für Form und Oberfläche</span></label></li>
+            <li><label><input type="checkbox"><span>grobes Meersalz, optional Kirschtomaten oder Oliven</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Mehl, Hefe, Wasser und Salz zu einem weichen Teig verrühren und abgedeckt über Nacht (mindestens 6 Stunden) im Kühlschrank gehen lassen. Morgens in eine geölte Form geben und Mulden hineindrücken. Mit Basilikumöl beträufeln, salzen und bei 220 °C ca. 20–25 Minuten goldbraun backen.</p>
+        </div>
+      </details>
+      <details class="card c">
+        <summary><span class="chip">KNOBLAUCH-CHILI-ÖL · SILVESTER</span><h4>Knoblauch-Chili-Garnelen</h4><p class="use">Vorspeise oder Fingerfood – mit Baguette zum Auftunken</p></summary>
+        <div class="body">
+          <ul>
+            <li><label><input type="checkbox"><span>400 g Garnelen, geschält</span></label></li>
+            <li><label><input type="checkbox"><span>4 EL Knoblauch-Chili-Öl</span></label></li>
+            <li><label><input type="checkbox"><span>Abrieb ½ Bio-Zitrone, Salz</span></label></li>
+            <li><label><input type="checkbox"><span>frische Petersilie und Zitronenspalten zum Servieren</span></label></li>
+          </ul>
+          <p class="how"><strong>So geht’s:</strong> Garnelen mit Öl, Zitronenabrieb und Salz mischen und gekühlt 1–2 Stunden marinieren. Dann portionsweise in einer heißen Pfanne 3–4 Minuten kräftig braten und mit Petersilie und Zitrone servieren.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <div class="quick">
+    <h2>Schnelle Ideen ohne Rezept</h2>
+    <p><b style="color:var(--basil)">Basilikum:</b> über Pasta, Burrata, Tomatensuppe, Bruschetta oder Rührei.</p>
+    <p><b style="color:var(--chili)">Knoblauch-Chili:</b> über Pizza, Spiegelei, Nudeln, gegrilltes Gemüse oder Avocado-Toast.</p>
+  </div>
+
+  <footer>
+    <p class="sig">Frohe Weihnachten!</p>
+    <p>Mit Liebe gemacht von Jan · 2026</p>
+    <p>Musik: „Jingle Bells“ von Jonathan Hadas, lizenziert über Artlist</p>
+  </footer>
+</main>
+
+<div class="player" id="player">
+  <button class="play" id="playBtn" aria-label="Musik abspielen">
+    <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+    <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+  </button>
+  <div class="ptext"><strong>Jingle Bells</strong><span id="pSub">Hintergrundmusik · antippen</span></div>
+  <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</div>
+<audio id="audio" src="musik/jingle-bells.mp3" preload="none" loop></audio>
+
+<script>
+(function () {
+  // Schnee: zwei Ebenen, ausschaltbar; bei "Bewegung reduzieren" standardmäßig aus
+  var snow = document.getElementById('snow'), btn = document.getElementById('snowBtn');
+  for (var i = 0; i < 34; i++) {
+    var near = i % 3 === 0, s = document.createElement('span'), sz = near ? 5 + (i % 4) : 2 + (i * 7) % 3;
+    s.className = 'flake';
+    s.style.cssText = 'left:' + ((i * 37) % 100) + '%;width:' + sz + 'px;height:' + sz + 'px;opacity:' +
+      (near ? .55 : .3 + ((i * 13) % 40) / 100) + ';filter:blur(' + (near ? 1.5 : 0) + 'px);animation-duration:' +
+      (near ? 8 + (i % 5) : 14 + (i * 5) % 9) + 's;animation-delay:' + (-((i * 11) % 19)) + 's';
+    snow.appendChild(s);
+  }
+  function setSnow(on) {
+    document.body.classList.toggle('no-snow', !on);
+    btn.textContent = on ? 'Schnee aus' : 'Schnee an';
+    btn.setAttribute('aria-pressed', on);
+  }
+  setSnow(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  btn.addEventListener('click', function () { setSnow(document.body.classList.contains('no-snow')); });
+
+  // Musik: MP3, bei Fehler Spieluhr-Fallback (gemeinfreie Melodie, im Browser erzeugt)
+  var audio = document.getElementById('audio'), player = document.getElementById('player'),
+      playBtn = document.getElementById('playBtn'), sub = document.getElementById('pSub'),
+      ctx = null, timer = null, mode = null;
+  audio.volume = 0.6;
+  function ui(on) {
+    player.classList.toggle('on', on);
+    playBtn.setAttribute('aria-label', on ? 'Musik pausieren' : 'Musik abspielen');
+    sub.textContent = on ? 'läuft · tippen zum Pausieren' : 'Hintergrundmusik · antippen';
+  }
+  function startBox() {
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+    ctx = new AC();
+    var J1 = [[76,2],[76,2],[76,4],[76,2],[76,2],[76,4],[76,2],[79,2],[72,3],[74,1],[76,8]];
+    var JB = [].concat(J1, [[77,2],[77,2],[77,3],[77,1],[77,2],[76,2],[76,2],[76,1],[76,1],[76,2],[74,2],[74,2],[76,2],[74,4],[79,4]], J1,
+      [[77,2],[77,2],[77,2],[77,2],[77,2],[76,2],[76,2],[76,1],[76,1],[79,2],[79,2],[77,2],[74,2],[72,8]]);
+    var u = 0.16, t = ctx.currentTime + 0.1;
+    function tone(m, at, len) {
+      var fr = 440 * Math.pow(2, (m - 69) / 12), end = at + Math.max(len, .4) + .9;
+      [[1, .09], [2, .025]].forEach(function (p) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = fr * p[0];
+        g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(p[1], at + .01);
+        g.gain.exponentialRampToValueAtTime(.0001, end);
+        o.connect(g); g.connect(ctx.destination); o.start(at); o.stop(end + .05);
+      });
+    }
+    function queue() { JB.forEach(function (n) { tone(n[0], t, n[1] * u); t += n[1] * u; }); t += 1.5; }
+    queue(); timer = setInterval(function () { if (t - ctx.currentTime < 5) queue(); }, 1000);
+    mode = 'box'; return true;
+  }
+  function stopAll() {
+    audio.pause();
+    if (timer) clearInterval(timer); timer = null;
+    if (ctx) ctx.close(); ctx = null;
+    mode = null; ui(false);
+  }
+  playBtn.addEventListener('click', function () {
+    if (mode) { stopAll(); return; }
+    ui(true); mode = 'mp3';
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { if (mode === 'mp3') { if (!startBox()) stopAll(); } });
+  });
+  audio.addEventListener('error', function () { if (mode === 'mp3') { if (!startBox()) stopAll(); } });
+})();
+</script>
+</body>
+</html>
